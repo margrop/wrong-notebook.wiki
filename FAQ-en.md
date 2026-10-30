@@ -2,7 +2,7 @@
 
 ## What is the default admin? Does upgrading reset the password?
 
-A fresh install's default admin is `admin@localhost` with password `123456`; change it right after the first sign-in. When an existing database is upgraded with `PRESERVE_EXISTING_DATA=true`, the startup script skips admin seeding and keeps account state. If you forget the password, see [`scripts/reset-password.js`](https://github.com/margrop/wrong-notebook/blob/main/scripts/reset-password.js) in the repository, and back up first.
+A fresh install's default admin is `admin@localhost` with password `123456`; the first sign-in requires changing it before any other page can be used. When an existing database is upgraded with `PRESERVE_EXISTING_DATA=true`, the startup script skips admin seeding and keeps account state. If you forget the password, see [`scripts/reset-password.js`](https://github.com/margrop/wrong-notebook/blob/main/scripts/reset-password.js) in the repository, and back up first.
 
 ## Sign-in bounces back to the login page, or fails behind a reverse proxy?
 
@@ -19,6 +19,10 @@ A successful connection does not mean the model accepts images. Make sure the ch
 ## "AI response format error", or animation generation fails?
 
 Check whether the model follows the tag or JSON output format and whether its maximum output length is large enough. Animations contain long SVG code and are easily truncated by short output limits. Switch to a more suitable model; on timeouts, check the network and adjust the admin analysis timeout.
+
+## Animation narration is silent, or the speaker button is unavailable?
+
+By default, narration uses the browser's built-in speech synthesis and does not call any AI service. Admins can switch to cloud voice under **Settings → AI → Voice narration**; cloud voice does not depend on the voices installed on the device and falls back to the browser's voice if synthesis fails. A grayed-out speaker button means the browser has no voice for that language: Linux browsers often lack a Chinese voice that must be installed in the system, and the Android app's built-in browser is not supported yet. If the button works but there is no sound, check the device volume and mute switch; on iPhone, turn off silent mode. Safari on iPhone and iPad only plays speech after a tap: if an auto-playing animation is silent, tap the page or the play button to start the narration.
 
 ## The screenshot button is unavailable?
 

@@ -24,12 +24,22 @@ AI requests are dispatched to a provider on the server and call external service
 
 ## Common checks
 
+### List API payloads
+
+`GET /api/error-items/list` returns card fields by default, with tag names only. It excludes original images, OCR, answers, explanations, figures, animations and saved practice data. Use `GET /api/error-items/:id` for details. Print preview adds `view=print` to the list request to retrieve the original image, answer, explanation, figure, grade/term, paper level and notebook name. Both views share authentication, user scope, filters and pagination. The default response is a summary, not a complete `ErrorItem`.
+
+`src/__tests__/integration/error-list-payload.test.ts` uses an isolated SQLite database to verify large images, animations, pagination and printing. The default response for 18 questions must stay below 12 KiB to prevent large fields from returning to the list. Paired benchmarks and their report are in `perf/`.
+
+### Commands
+
 ```bash
 npm run lint
 npm run test:unit
 npm run test:integration
 npm run test:e2e
 ```
+
+E2E tests sign in as admin with a non-default password (the default admin must change it). Run `node scripts/prepare-e2e.js` first: it sets the `admin@localhost` password to `E2E_ADMIN_PASSWORD` (default `e2e-admin-pass`) and creates `setup-admin@localhost`, which still uses the default password. If port 3000 is busy, start a dev server elsewhere and point `E2E_BASE_URL` at it.
 
 CI runs `npm run lint` and fails on any ESLint error or warning.
 
@@ -55,7 +65,7 @@ After changing logic, run at least the unit and integration tests. Changes to do
 
 ## Changing AI features
 
-AI logic changes must consider all providers: Gemini, OpenAI (including the MiniMax, GLM, DeepSeek and Kimi channels), Azure and Anthropic. Prompts live in `prompts.ts`; the type and format contract of generated questions is also validated by modules such as `generated-question.ts`.
+AI logic changes must consider all providers: Gemini, OpenAI (including the MiniMax, GLM, DeepSeek, Kimi, Qwen, StepFun and Volcengine channels), Azure and Anthropic. Prompts live in `prompts.ts`; the type and format contract of generated questions is also validated by modules such as `generated-question.ts`.
 
 Cover normal results, malformed output, timeouts and truncated output when verifying. After changing an output structure, also check callers such as practice, exam papers, figures and re-solving.
 

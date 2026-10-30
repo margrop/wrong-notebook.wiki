@@ -17,8 +17,9 @@ Mastery probability is estimated from the actual answer history linked to the or
 - AI evaluation is used first; if the AI call fails, a rule-based estimate is used and the source is recorded.
 - A question's status is decided automatically by its answer records and mastery probability, not marked manually:
   - **To review**: no similar-question records yet.
-  - **Reviewing**: has records and a mastery probability below 50% (also used while a new record is still being evaluated).
-  - **Mastered**: has records and a mastery probability of at least 50%.
+  - **Reviewing**: has records and a mastery probability below the mastered threshold (also used while a new record is still being evaluated).
+  - **Mastered**: has records and a mastery probability at or above the mastered threshold.
+- The mastered threshold defaults to 50% and each user can change it in **Settings → General** (a whole number from 1% to 100%). Status filters, statistics and the mastery scope of random exam papers use the new threshold immediately.
 - Notebooks can be filtered by these three statuses; the "not mastered" scope of random exam papers covers both to review and reviewing.
 - Without usable answer records, the mastery probability is empty.
 - Evaluation runs in the background, so after recording results you may need to wait or refresh to see the update.
@@ -43,6 +44,8 @@ The **Review** page in the navigation lists questions due today, and the home pa
 3. Check the progress in background tasks; when it finishes, open the paper and check the questions, figures and answers.
 4. Print or export it, and afterwards record the result for each question.
 
+In the exam list a paper shows Generating, then Generated (or Partly failed / Failed), and Completed once results have been entered.
+
 Exam papers keep the source question IDs so you can go back to the originals. Results can be correct, wrong or not attempted; the same question can keep several results, all linked to the original question's review history.
 
 ![Source IDs and recorded results in a generated exam paper](https://raw.githubusercontent.com/margrop/wrong-notebook/a5f816515e3dc31dcdb90c9fa456baed12eef94d/doc/screenshots/en/exam.png)
@@ -61,6 +64,8 @@ Before printing, check page breaks, formulas and figures. Paper size, scaling an
 ## Statistics
 
 Mistake statistics show total questions, mastered count, mastery rate, subject distribution and monthly trends. Practice statistics separately show practice count, accuracy, active months, and distribution by difficulty and subject.
+
+Knowledge points also live in the stats center: **Knowledge Point Stats** summarizes mistakes by knowledge point, and **Knowledge Points** lets you browse the standard knowledge points for each stage and subject and add custom tags. Old `/tags` links redirect here.
 
 Dates and statistics boundaries use the [app time zone](Settings-and-Users-en). Changing the time zone affects daily and monthly grouping but does not shift the times stored in the database.
 

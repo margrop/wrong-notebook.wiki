@@ -2,7 +2,7 @@
 
 ## 默认管理员是什么？升级会重置密码吗？
 
-全新安装的默认管理员为 `admin@localhost`，密码 `123456`，首次登录后立即修改。已有数据库在 `PRESERVE_EXISTING_DATA=true` 下升级时，启动脚本跳过管理员播种，保留账户状态。忘记密码可参考仓库的 [`scripts/reset-password.js`](https://github.com/margrop/wrong-notebook/blob/main/scripts/reset-password.js)，操作前先备份。
+全新安装的默认管理员为 `admin@localhost`，密码 `123456`，首次登录时必须先修改密码才能使用其他页面。已有数据库在 `PRESERVE_EXISTING_DATA=true` 下升级时，启动脚本跳过管理员播种，保留账户状态。忘记密码可参考仓库的 [`scripts/reset-password.js`](https://github.com/margrop/wrong-notebook/blob/main/scripts/reset-password.js)，操作前先备份。
 
 ## 登录后跳回登录页，或反向代理下登录失败？
 
@@ -19,6 +19,10 @@
 ## 提示“AI 返回格式异常”或动画生成失败？
 
 检查模型是否遵循标签或 JSON 输出格式，以及最大输出长度是否足够。动画包含较长 SVG 代码，短输出限制容易导致截断。可切换更适合的模型；遇到超时再检查网络并调整管理员的分析超时设置。
+
+## 动画的语音讲解没有声音或按钮不可用？
+
+默认的语音讲解使用浏览器自带的语音合成，不调用 AI 服务；管理员可在「设置 → AI 设置 → 语音讲解」改用云端语音，云端语音不依赖设备是否装有语音，合成失败时自动改用浏览器语音。喇叭按钮为灰色时，表示当前浏览器没有该语言的语音：Linux 浏览器常缺少中文语音，需在系统中安装；安卓 App 的内置浏览器暂不支持。按钮可用但没有声音时，检查设备音量和静音开关，iPhone 需关闭静音模式。iPhone 和 iPad 的 Safari 只允许在点击后发声：动画自动播放时若没有声音，点一下页面或播放按钮即可开始朗读。
 
 ## 屏幕截图按钮不可用？
 
