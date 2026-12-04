@@ -12,6 +12,7 @@ After signing in, open "Settings → General" to adjust your own preferences:
 | GeoGebra interactive demos | Off |
 | Duplicate similarity threshold | 90%; a question is a duplicate when the similarity is strictly greater |
 | Mastered threshold | 50%; a question counts as mastered once its mastery probability reaches it |
+| 4th mobile bottom button | **Exams** by default; can be switched to **Review** |
 
 The interface theme is not in Settings; switch it with the theme button in the top navigation bar: Auto (follow system, the default), Light or Dark. It is also saved per user and carries over when you sign in on another device.
 
@@ -31,7 +32,7 @@ Choose a rule under **Settings → General** and click **Save grade rule**. Regu
 
 Every question has two numbers: the 6-character ID generated when it is created (such as `oYMCZa`), and a serial number that counts up from `#1000` for each user. When upgrading to a version with serial numbers, existing questions are numbered automatically in the order they were added; numbers of deleted questions are not reused, and new questions continue from the last number.
 
-Admins choose which number is shown in lists, details, printouts and import results in "Settings → General → Question number display". The 6-character ID is the default, and the setting can be switched at any time without changing any data. It is stored in the `questionNumbering` field of `config/app-config.json` (`shortId` or `seqNo`). Whichever is shown, notebook search and locate-by-number accept both the 6-character ID and the serial number (with or without `#`); question links, the MCP interface and source records in exam papers keep using the 6-character ID. Serial numbers are exported with JSON backups; on restore a number is kept if it is free, otherwise the next number is assigned.
+Admins choose which number is shown in lists, details, printouts and import results in "Settings → General → Question number display". The 6-character ID is the default, and the setting can be switched at any time without changing any data. It is stored in the `questionNumbering` field of `config/app-config.json` (`shortId` or `seqNo`). Whichever is shown, notebook search and locate-by-number accept both the 6-character ID and the serial number (with or without `#`); question links and the MCP interface keep using the 6-character ID; source records in exam papers follow the question number setting. Serial numbers are exported with JSON backups; on restore a number is kept if it is free, otherwise the next number is assigned.
 
 ## AI figure self-check
 
@@ -71,9 +72,11 @@ AI features send the question text, images, answers, reference answers and expla
 
 Admins open the dashboard from "Settings → User Management" to see usage statistics and enable, disable or delete users. Confirm the target and [back up your data](Backup-and-Restore-en) before deleting.
 
-On a user's detail page, **View this user's data** opens that user's notebooks, question details, practice, answers and printing. A banner shows the current identity; during this mode every write, answer record and AI usage is recorded under that account. **Exit view** returns to the administrator's own view. The mode only applies to an administrator session, so a regular user with the same cookie does not switch identity.
+On a user's detail page, **View this user's data** opens that user's notebooks, question details, practice, answers and printing. A banner shows the current identity; during this mode every write, answer record and AI usage is recorded under that account. **Exit view** returns to the administrator's own view. The mode only applies to an administrator session, so a regular user with the same cookie does not switch identity. While viewing, the administrator cannot change the target account's password or email, or delete the target account; other preferences of the target account can still be updated.
 
-Regular users can delete their own account under "Settings → Danger → Delete Account" by entering their current password. The account and all of its data (questions, notebooks, tags, practice records, exam papers, etc.) are permanently deleted and the user is signed out; this cannot be undone, so export anything you want to keep first. Question banks are shared site-wide and are not deleted with the account. Admin accounts cannot delete themselves, so the instance never loses its administrator; to clear data, use System Initialization on the same page.
+Changing the password under **Settings → Account** requires the current password; an admin still using the installation default password may skip it on the first change. If a new email is already used by another account, the page reports that the email exists instead of a server error.
+
+Administrators can delete their own account under "Settings → Danger → Delete Account" by entering their current password. The account and all of its data (questions, notebooks, tags, practice records, exam papers, etc.) are permanently deleted and the user is signed out; this cannot be undone, so export anything you want to keep first. Question banks are shared site-wide and are not deleted with the account. Student accounts cannot self-delete and are removed by an administrator in User Management; to clear all site data, use System Initialization on the same page.
 
 New sign-ups are off by default, so strangers cannot register and use up your AI quota when the service is reachable from the internet. To create accounts for family members, an admin turns on "Allow New Registrations" under "Settings → User Management" and turns it off again once the accounts exist. The environment variable `ALLOW_REGISTRATION=true` changes the default; a switch saved on the web page takes precedence. Instances that saved settings on the web page before upgrading keep their existing switch. While sign-ups are off, the sign-in page hides "Register now" and asks visitors to contact the administrator.
 
